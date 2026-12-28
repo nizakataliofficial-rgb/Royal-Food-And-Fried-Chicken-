@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'nizakatali.official@gmail.com';
+    }
+
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'id', 'userId', 'email', 'name', 'phone', 'address', 'payment',
+          'items', 'subtotal', 'delivery', 'total', 'status', 'rider', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'id', 'userId', 'email', 'name', 'phone', 'address', 'payment',
+          'items', 'subtotal', 'delivery', 'total', 'status', 'rider', 'createdAt'
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.rider == ''
+        && request.resource.data.payment in ['Cash on Delivery', 'JazzCash', 'EasyPaisa']
+        && request.resource.data.items is list
+        && request.resource.data.subtotal is int
+        && request.resource.data.delivery is int
+        && request.resource.data.total is int
+        && request.resource.data.createdAt is int;
+
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'rider'])
+        && request.resource.data.status in ['Pending', 'Preparing', 'Out for Delivery', 'Delivered']
+        && request.resource.data.rider in ['', 'Ali Khan', 'Usman Ahmed', 'Bilal Raza'];
+
+      allow delete: if false;
+    }
+
+    match /complaints/{complaintId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'id', 'userId', 'email', 'name', 'orderId', 'category',
+          'message', 'status', 'reply', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'id', 'userId', 'email', 'name', 'orderId', 'category',
+          'message', 'status', 'reply', 'createdAt'
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.category in [
+          'Late Delivery', 'Food Quality', 'Missing Item', 'Rider Behavior', 'Other'
+        ]
+        && request.resource.data.status == 'Open'
+        && request.resource.data.reply == ''
+        && request.resource.data.message is string
+        && request.resource.data.createdAt is int;
+
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reply'])
+        && request.resource.data.status == 'Resolved'
+        && request.resource.data.reply is string;
+
+      allow delete: if false;
+    }
+  }
+}

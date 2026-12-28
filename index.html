@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b0b2e">
+  <meta name="description" content="Royal Food & Fried Chicken — Karachi's home for golden fried chicken, burgers and family deals. Order fresh, delivered hot.">
+  <title>Royal Food & Fried Chicken | Karachi</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">
+    <span>Karachi, your royal feast is on its way.</span>
+    <span class="announcement-hours">Open daily · 12:00 PM – 2:00 AM</span>
+  </div>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Royal Food home">
+        <span class="brand-mark" aria-hidden="true">R<span>F</span></span>
+        <span class="brand-name">ROYAL FOOD <small>& FRIED CHICKEN</small></span>
+      </a>
+      <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#deals">New Year Deals</a>
+        <button class="nav-link-button" data-open-track>Track Order</button>
+        <button class="nav-link-button" data-open-complaint>Feedback</button>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button cart-trigger" id="open-cart" aria-label="Open shopping bag">
+          <span aria-hidden="true">♧</span><span class="cart-label">Bag</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="button button-outline nav-account" id="account-button">Sign in</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> KARACHI'S ROYAL CRUNCH</div>
+          <h1>Make room<br>for <em>the good</em><br>stuff.</h1>
+          <p>Big crunch. Bold flavour. Made fresh and brought straight to your door — because every craving deserves the royal treatment.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#menu">Order now <span aria-hidden="true">↗</span></a>
+            <span class="hero-delivery"><span aria-hidden="true">◷</span> At your door in 30–45 min</span>
+          </div>
+          <div class="hero-proof"><span class="proof-stars">★★★★★</span><span><strong>4.8/5</strong> loved across Karachi</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-ring"></div>
+          <img class="hero-food" src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1100&q=88" alt="Golden crispy fried chicken" data-fallback-name="Royal crispy chicken">
+          <div class="hero-sticker"><span>100%</span><small>CRUNCH<br>GUARANTEE</small></div>
+          <div class="hero-caption"><span class="caption-dot"></span> FRESH FROM OUR KITCHEN</div>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span>01 — MADE FRESH</span><span>02 — BIG FLAVOUR</span><span>03 — DELIVERED HOT</span><span class="scroll-hint">SCROLL TO FEAST ↓</span></div>
+    </section>
+
+    <section class="perks-strip" aria-label="Our promises">
+      <div class="container perks-grid">
+        <div><span class="perk-icon">✦</span><span><strong>Freshly cooked</strong><small>Never frozen. Always crisp.</small></span></div>
+        <div><span class="perk-icon">◉</span><span><strong>Fast Karachi delivery</strong><small>Hot food, right on time.</small></span></div>
+        <div><span class="perk-icon">♧</span><span><strong>Easy payments</strong><small>Cash, JazzCash & EasyPaisa.</small></span></div>
+      </div>
+    </section>
+
+    <section class="deals-section section-pad" id="deals">
+      <div class="container">
+        <div class="section-heading deals-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> LIMITED-TIME CELEBRATION</div><h2>Ring in <em>2027.</em></h2><p>Make the countdown delicious with a feast fit for the whole crew.</p></div>
+          <div class="countdown-wrap"><span class="countdown-label">COUNTDOWN TO 2027</span><div class="countdown" id="countdown" aria-live="polite"></div></div>
+        </div>
+        <div class="deals-grid" id="deals-grid"></div>
+      </div>
+    </section>
+
+    <section class="menu-section section-pad" id="menu">
+      <div class="container">
+        <div class="section-heading menu-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</div><h2>Made to <em>crave.</em></h2><p>Big flavour, proper portions. Find your new favourite.</p></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="menu-search" type="search" placeholder="Search the menu..." aria-label="Search menu"></label>
+        </div>
+        <div class="category-filters" id="category-filters" aria-label="Menu categories"></div>
+        <div class="menu-grid" id="menu-grid"></div>
+        <p class="empty-state hidden" id="menu-empty">Nothing on the menu matches that search. Try another craving.</p>
+      </div>
+    </section>
+
+    <section class="story-banner">
+      <div class="container story-inner">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> MADE WITH A LITTLE MORE LOVE</div><h2>Good food.<br><em>Good people.</em><br>Good times.</h2></div>
+        <p>From our Karachi kitchen to your table, we believe the best moments happen around something delicious. Thanks for making us part of yours.</p>
+        <a href="#menu" class="button button-gold">Find your feast <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="account-section section-pad" id="complaints">
+      <div class="container account-promo">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> HERE WHEN YOU NEED US</div><h2>Your orders.<br>Your <em>voice.</em></h2><p>Sign in to follow your delivery, share feedback, or get help from our team.</p></div>
+        <div class="promo-actions"><button class="button button-gold" id="promo-signin">Sign in / Create account</button><button class="button button-outline" data-open-track>Track an order</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand" href="#home"><span class="brand-mark">R<span>F</span></span><span class="brand-name">ROYAL FOOD <small>& FRIED CHICKEN</small></span></a>
+      <p>Good food has a way of bringing everyone to the table.<br>Karachi, we saved you a seat.</p>
+      <div class="footer-contact"><strong>LET'S TALK FOOD</strong><a href="tel:+9221111769255">021-111-ROYAL (76925)</a><span>Karachi, Pakistan · Daily 12 PM – 2 AM</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year"></span> Royal Food & Fried Chicken</span><span>Made fresh in Karachi, with love.</span></div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Your bag" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">YOUR ROYAL FEAST</span><h2>Your bag <span id="drawer-item-count">(0)</span></h2></div><button class="icon-button close-cart" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><span class="empty-bag">♧</span><h3>Your bag's feeling lonely.</h3><p>Let's fix that with something delicious.</p><button class="button button-outline" id="browse-menu">Browse the menu</button></div>
+    <div class="cart-summary" id="cart-summary"><div><span>Subtotal</span><strong id="cart-subtotal">Rs. 0</strong></div><div><span>Delivery</span><strong id="cart-delivery">Rs. 150</strong></div><div class="cart-total"><span>Total</span><strong id="cart-total">Rs. 150</strong></div><button class="button button-gold checkout-button" id="checkout-button">Continue to checkout <span>→</span></button><small>Delivery charge is Rs. 150 across Karachi.</small></div>
+  </aside>
+
+  <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="modal-brand brand-mark">R<span>F</span></div><div class="eyebrow">WELCOME TO THE TABLE</div><h2 id="auth-title">Your next <em>favourite</em> awaits.</h2><p class="modal-intro">Sign in to track your feast and make your next order a breeze.</p>
+    <div class="auth-tabs"><button class="active" data-auth-tab="login">Sign in</button><button data-auth-tab="signup">Create account</button></div>
+    <form id="auth-form" class="form-stack">
+      <label id="name-field" class="hidden">Your name<input id="auth-name" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan"></label>
+      <label>Email address<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+      <button class="button button-gold full-width" type="submit" id="auth-submit">Sign in</button>
+    </form>
+    <div class="auth-divider"><span>OR</span></div>
+    <button class="button button-google full-width" id="google-signin"><span class="google-g">G</span> Continue with Google</button>
+    <p class="auth-note" id="auth-note"></p>
+  </div>
+
+  <div class="modal modal-wide" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="eyebrow">ALMOST AT YOUR DOOR</div><h2 id="checkout-title">Delivery <em>details.</em></h2><p class="modal-intro">A few details and we'll get your feast on its way.</p>
+    <form id="checkout-form" class="form-stack">
+      <label>Delivery address<textarea id="delivery-address" rows="2" required placeholder="House / flat, street, area, Karachi"></textarea></label>
+      <label>Mobile number<input id="delivery-phone" type="tel" required pattern="03[0-9]{2}-?[0-9]{7}" placeholder="03XX-XXXXXXX"></label>
+      <label>Payment method<select id="payment-method" required><option value="Cash on Delivery">Cash on Delivery</option><option value="JazzCash">JazzCash</option><option value="EasyPaisa">EasyPaisa</option></select></label>
+      <div class="checkout-total"><span>Order total (incl. delivery)</span><strong id="checkout-total">Rs. 0</strong></div>
+      <button class="button button-gold full-width" type="submit">Place my order <span>→</span></button>
+    </form>
+  </div>
+
+  <div class="modal modal-wide" id="tracking-modal" role="dialog" aria-modal="true" aria-labelledby="tracking-title" aria-hidden="true">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="eyebrow">FRESHNESS IN MOTION</div><h2 id="tracking-title">Track your <em>feast.</em></h2>
+    <form class="track-lookup" id="track-form"><input id="track-order-id" type="text" placeholder="Enter order ID, e.g. #RF-1024" aria-label="Order ID"><button class="button button-gold" type="submit">Track</button></form>
+    <div id="tracking-result"></div>
+  </div>
+
+  <div class="modal modal-wide" id="complaint-modal" role="dialog" aria-modal="true" aria-labelledby="complaint-title" aria-hidden="true">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="eyebrow">WE'RE LISTENING</div><h2 id="complaint-title">Let us <em>make it right.</em></h2><p class="modal-intro">Tell us what happened. Our Karachi team will take it from here.</p>
+    <form id="complaint-form" class="form-stack">
+      <label>Order ID <span class="optional">(optional)</span><input id="complaint-order" type="text" placeholder="#RF-1024"></label>
+      <label>What's it about?<select id="complaint-category" required><option value="Late Delivery">Late Delivery</option><option value="Food Quality">Food Quality</option><option value="Missing Item">Missing Item</option><option value="Rider Behavior">Rider Behavior</option><option value="Other">Other</option></select></label>
+      <label>Your message<textarea id="complaint-message" rows="4" required minlength="8" placeholder="Share the details so we can help..."></textarea></label>
+      <button class="button button-gold full-width">Send feedback</button>
+    </form>
+  </div>
+
+  <section class="dashboard hidden" id="dashboard" aria-label="Account dashboard">
+    <div class="dashboard-head"><div class="container dashboard-head-inner"><div><div class="eyebrow">YOUR ROYAL ACCOUNT</div><h1>Good to see you, <em id="dashboard-name">friend</em>.</h1></div><button class="button button-outline" id="signout-button">Sign out</button></div></div>
+    <div class="container dashboard-content"><div class="dashboard-tabs" id="dashboard-tabs"><button class="active" data-dashboard-tab="orders">My orders</button><button data-dashboard-tab="complaints">My feedback</button><button data-dashboard-tab="profile">My profile</button><button class="hidden" id="admin-tab-button" data-dashboard-tab="admin">Admin panel</button></div><div id="dashboard-panel"></div></div>
+    <button class="dashboard-close" id="close-dashboard">×</button>
+  </section>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
